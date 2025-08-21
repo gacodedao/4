@@ -1,0 +1,128 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background-color: #dadada;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.wrapper {
+  width: 1200px;
+  display: flex;
+  flex-wrap: wrap;
+  margin: auto;
+  justify-content: space-between;
+}
+.wrapper .image {
+  width: 22%;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.wrapper .image img {
+  width: 100%;
+  height: 200px;
+  transition: 0.5s;
+}
+.wrapper .image:hover img {
+  transform: scale(1.2);
+}
+.gallery {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgb(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  color: white;
+  transform: scale(0.8);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.close {
+  position: fixed;
+  top: 15px;
+  right: 25px;
+  font-size: 35px;
+}
+.control {
+  font-size: 35px;
+  background: rgba(255, 255, 255, alpha0.8);
+  position: absolute;
+  cursor: pointer;
+}
+.control.prev {
+  left: 15px;
+}
+.control.next {
+  right: 15px;
+}
+.gallery-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.gallery-inner img {
+  width: 90%;
+  height: 90%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+}
+.gallery.show {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transform: scale(1);
+}
+.hide {
+  display: none;
+}
+@media (max-width: 768px) {
+  body {
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-x: hidden; /* tránh bị cuộn ngang */
+    }
+
+    .wrapper {
+      display: flex;
+      flex-direction: column; /* xếp dọc */
+      width: 100%;
+    }
+
+    .wrapper .image {
+      width: 100%;
+      height: 100vh; /* mỗi ảnh chiếm toàn bộ chiều cao màn hình */
+    }
+
+    .wrapper .image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* ảnh full màn hình mà không méo */
+      cursor: pointer;
+      transition: all0.3s ease;
+    }
+    /* .wrapper .image.active {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 999;
+    } */
+  }
+}
